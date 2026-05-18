@@ -1,0 +1,12 @@
+{
+  "name": "my-python-devcontainer",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspace",
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind"
+  ],
+  "postCreateCommand": "if [ ! -d .venv ]; then uv venv; fi && uv pip install 'requests<3' rich"
+}
